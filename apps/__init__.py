@@ -1,0 +1,1 @@
+"""AFTERSHOCK FastAPI application package."""

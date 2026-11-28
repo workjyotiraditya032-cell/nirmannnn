@@ -1,0 +1,1 @@
+"""AFTERSHOCK API package."""

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aftershock.local/schemas/asset.schema.json",
+  "title": "Asset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["asset_id", "asset_type", "name", "position"],
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+    },
+    "asset_type": {
+      "type": "string",
+      "enum": [
+        "power_substation",
+        "water_pump",
+        "hospital",
+        "road_segment",
+        "telecom_tower",
+        "demand_node",
+        "coordination_node"
+      ]
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number", "minimum": -1000, "maximum": 1000 },
+        "y": { "type": "number", "minimum": -1000, "maximum": 1000 },
+        "z": { "type": "number", "minimum": -500, "maximum": 500, "default": 0 }
+      }
+    },
+    "physical_damage": { "type": "number", "minimum": 0, "maximum": 1, "default": 0 },
+    "nominal_capacity": { "type": "number", "minimum": 0, "default": 1 },
+    "intrinsic_capacity_fraction": { "type": "number", "minimum": 0, "maximum": 1, "default": 1 },
+    "delivered_service_fraction": { "type": "number", "minimum": 0, "maximum": 1, "default": 1 },
+    "minimum_operational_service": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.6 },
+    "criticality_weight": { "type": "number", "minimum": 0, "default": 1 },
+    "critical_service": { "type": "boolean", "default": false },
+    "vulnerability_scale": { "type": "number", "minimum": 0, "default": 1 },
+    "resistance_threshold": { "type": "number", "minimum": 0, "default": 0 },
+    "backup": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["resource_type", "remaining_inventory", "max_output_per_tick"],
+        "properties": {
+          "resource_type": { "type": "string", "minLength": 1 },
+          "remaining_inventory": { "type": "number", "minimum": 0 },
+          "max_output_per_tick": { "type": "number", "minimum": 0 },
+          "conversion_efficiency": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "default": 1.0 }
+        }
+      }
+    },
+    "logical_state": {
+      "type": "string",
+      "enum": ["operational", "degraded", "unavailable", "repairing", "recovered"],
+      "default": "operational"
+    }
+  }
+}

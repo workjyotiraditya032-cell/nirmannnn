@@ -1,0 +1,361 @@
+[
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0001",
+    "sequence": 1,
+    "tick": 1,
+    "event_type": "hazard_exposure",
+    "asset_id": "P-01",
+    "dependency_id": null,
+    "previous_state": null,
+    "new_state": null,
+    "cause_code": "synthetic_flood_exposure",
+    "parent_event_ids": [],
+    "evidence": {
+      "hazard_intensity": 1.4
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0002",
+    "sequence": 2,
+    "tick": 1,
+    "event_type": "direct_damage",
+    "asset_id": "P-01",
+    "dependency_id": null,
+    "previous_state": null,
+    "new_state": null,
+    "cause_code": "hazard_fragility_exceedance",
+    "parent_event_ids": [
+      "EV-0001"
+    ],
+    "evidence": {
+      "previous_damage": 0.0,
+      "physical_damage": 1.0,
+      "hazard_intensity": 1.4
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0003",
+    "sequence": 3,
+    "tick": 1,
+    "event_type": "service_reduction",
+    "asset_id": "P-01",
+    "dependency_id": null,
+    "previous_state": null,
+    "new_state": null,
+    "cause_code": "direct_physical_damage",
+    "parent_event_ids": [
+      "EV-0002"
+    ],
+    "evidence": {
+      "previous_service": 1.0,
+      "delivered_service": 0.0,
+      "physical_capacity": 0.0,
+      "effective_supply": 1.0
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0004",
+    "sequence": 4,
+    "tick": 1,
+    "event_type": "asset_unavailable",
+    "asset_id": "P-01",
+    "dependency_id": null,
+    "previous_state": "operational",
+    "new_state": "unavailable",
+    "cause_code": "zero_capacity_or_supply",
+    "parent_event_ids": [
+      "EV-0003"
+    ],
+    "evidence": {
+      "delivered_service": 0.0,
+      "physical_damage": 1.0,
+      "minimum_operational_service": 0.6
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0005",
+    "sequence": 5,
+    "tick": 2,
+    "event_type": "hazard_exposure",
+    "asset_id": "P-01",
+    "dependency_id": null,
+    "previous_state": null,
+    "new_state": null,
+    "cause_code": "synthetic_flood_exposure",
+    "parent_event_ids": [],
+    "evidence": {
+      "hazard_intensity": 1.2
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0006",
+    "sequence": 6,
+    "tick": 2,
+    "event_type": "dependency_threshold_crossed",
+    "asset_id": "W-01",
+    "dependency_id": "DEP-P01-W01-POWER",
+    "previous_state": null,
+    "new_state": null,
+    "cause_code": "insufficient_electricity",
+    "parent_event_ids": [
+      "EV-0004"
+    ],
+    "evidence": {
+      "dependency_id": "DEP-P01-W01-POWER",
+      "source_asset_id": "P-01",
+      "dependency_type": "electricity",
+      "source_service_fraction": 0.0,
+      "required_fraction": 0.8,
+      "minimum_fraction": 0.5,
+      "mode": "hard"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0007",
+    "sequence": 7,
+    "tick": 2,
+    "event_type": "backup_activated",
+    "asset_id": "W-01",
+    "dependency_id": null,
+    "previous_state": null,
+    "new_state": null,
+    "cause_code": "upstream_supply_deficit",
+    "parent_event_ids": [
+      "EV-0006"
+    ],
+    "evidence": {
+      "backup_output": 1.0,
+      "remaining_inventory": 3.0
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0008",
+    "sequence": 8,
+    "tick": 3,
+    "event_type": "hazard_exposure",
+    "asset_id": "P-01",
+    "dependency_id": null,
+    "previous_state": null,
+    "new_state": null,
+    "cause_code": "synthetic_flood_exposure",
+    "parent_event_ids": [],
+    "evidence": {
+      "hazard_intensity": 1.0
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0009",
+    "sequence": 9,
+    "tick": 4,
+    "event_type": "hazard_exposure",
+    "asset_id": "P-01",
+    "dependency_id": null,
+    "previous_state": null,
+    "new_state": null,
+    "cause_code": "synthetic_flood_exposure",
+    "parent_event_ids": [],
+    "evidence": {
+      "hazard_intensity": 0.8
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0010",
+    "sequence": 10,
+    "tick": 5,
+    "event_type": "hazard_exposure",
+    "asset_id": "P-01",
+    "dependency_id": null,
+    "previous_state": null,
+    "new_state": null,
+    "cause_code": "synthetic_flood_exposure",
+    "parent_event_ids": [],
+    "evidence": {
+      "hazard_intensity": 0.6
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0011",
+    "sequence": 11,
+    "tick": 5,
+    "event_type": "backup_depleted",
+    "asset_id": "W-01",
+    "dependency_id": null,
+    "previous_state": null,
+    "new_state": null,
+    "cause_code": "backup_inventory_exhausted",
+    "parent_event_ids": [
+      "EV-0007"
+    ],
+    "evidence": {
+      "remaining_inventory": 0.0
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0012",
+    "sequence": 12,
+    "tick": 6,
+    "event_type": "hazard_exposure",
+    "asset_id": "P-01",
+    "dependency_id": null,
+    "previous_state": null,
+    "new_state": null,
+    "cause_code": "synthetic_flood_exposure",
+    "parent_event_ids": [],
+    "evidence": {
+      "hazard_intensity": 0.4
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0013",
+    "sequence": 13,
+    "tick": 6,
+    "event_type": "service_reduction",
+    "asset_id": "W-01",
+    "dependency_id": null,
+    "previous_state": null,
+    "new_state": null,
+    "cause_code": "upstream_or_backup_loss",
+    "parent_event_ids": [
+      "EV-0011"
+    ],
+    "evidence": {
+      "previous_service": 1.0,
+      "delivered_service": 0.0,
+      "physical_capacity": 1.0,
+      "effective_supply": 0.0
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0014",
+    "sequence": 14,
+    "tick": 6,
+    "event_type": "asset_unavailable",
+    "asset_id": "W-01",
+    "dependency_id": null,
+    "previous_state": "operational",
+    "new_state": "unavailable",
+    "cause_code": "zero_capacity_or_supply",
+    "parent_event_ids": [
+      "EV-0013"
+    ],
+    "evidence": {
+      "delivered_service": 0.0,
+      "physical_damage": 0.0,
+      "minimum_operational_service": 0.6
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0015",
+    "sequence": 15,
+    "tick": 7,
+    "event_type": "hazard_exposure",
+    "asset_id": "P-01",
+    "dependency_id": null,
+    "previous_state": null,
+    "new_state": null,
+    "cause_code": "synthetic_flood_exposure",
+    "parent_event_ids": [],
+    "evidence": {
+      "hazard_intensity": 0.2
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0016",
+    "sequence": 16,
+    "tick": 7,
+    "event_type": "dependency_threshold_crossed",
+    "asset_id": "H-01",
+    "dependency_id": "DEP-W01-H01-WATER",
+    "previous_state": null,
+    "new_state": null,
+    "cause_code": "insufficient_water",
+    "parent_event_ids": [
+      "EV-0014"
+    ],
+    "evidence": {
+      "dependency_id": "DEP-W01-H01-WATER",
+      "source_asset_id": "W-01",
+      "dependency_type": "water",
+      "source_service_fraction": 0.0,
+      "required_fraction": 0.8,
+      "minimum_fraction": 0.5,
+      "mode": "hard"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0017",
+    "sequence": 17,
+    "tick": 7,
+    "event_type": "service_reduction",
+    "asset_id": "H-01",
+    "dependency_id": null,
+    "previous_state": null,
+    "new_state": null,
+    "cause_code": "upstream_or_backup_loss",
+    "parent_event_ids": [
+      "EV-0016"
+    ],
+    "evidence": {
+      "previous_service": 1.0,
+      "delivered_service": 0.0,
+      "physical_capacity": 1.0,
+      "effective_supply": 0.0
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0018",
+    "sequence": 18,
+    "tick": 7,
+    "event_type": "asset_unavailable",
+    "asset_id": "H-01",
+    "dependency_id": null,
+    "previous_state": "operational",
+    "new_state": "unavailable",
+    "cause_code": "zero_capacity_or_supply",
+    "parent_event_ids": [
+      "EV-0017"
+    ],
+    "evidence": {
+      "delivered_service": 0.0,
+      "physical_damage": 0.0,
+      "minimum_operational_service": 0.7
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "EV-0019",
+    "sequence": 19,
+    "tick": 19,
+    "event_type": "simulation_completed",
+    "asset_id": null,
+    "dependency_id": null,
+    "previous_state": null,
+    "new_state": null,
+    "cause_code": "horizon_reached",
+    "parent_event_ids": [],
+    "evidence": {
+      "normalized_weighted_service_loss": 0.735714,
+      "cascade_size": 2,
+      "recovery_time": null,
+      "recovery_time_censored": true
+    }
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "name": "aftershock",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.12.1",
+  "scripts": {
+    "dev": "pnpm --filter @aftershock/web dev",
+    "build": "pnpm --filter @aftershock/web build",
+    "typecheck": "pnpm --filter @aftershock/web typecheck",
+    "test": "pnpm --filter @aftershock/web test",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.1"
+  }
+}

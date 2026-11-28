@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aftershock.local/schemas/intervention.schema.json",
+  "title": "Intervention",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "intervention_id",
+    "type",
+    "target_asset_id",
+    "start_tick",
+    "duration_ticks",
+    "resource_cost"
+  ],
+  "properties": {
+    "intervention_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "protect_asset",
+        "deploy_backup",
+        "temporary_service",
+        "repair_asset",
+        "clear_access"
+      ]
+    },
+    "target_asset_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+    },
+    "start_tick": { "type": "integer", "minimum": 0 },
+    "duration_ticks": { "type": "integer", "minimum": 1 },
+    "resource_cost": { "type": "integer", "minimum": 0 },
+    "effect": {
+      "type": "object",
+      "additionalProperties": { "type": "number" },
+      "default": {}
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aftershock.local/schemas/dependency.schema.json",
+  "title": "Dependency",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dependency_id",
+    "source_asset_id",
+    "target_asset_id",
+    "dependency_type",
+    "mode"
+  ],
+  "properties": {
+    "dependency_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+    },
+    "source_asset_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+    },
+    "target_asset_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+    },
+    "dependency_type": {
+      "type": "string",
+      "enum": ["electricity", "water", "access", "communication"]
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["hard", "soft", "alternative"]
+    },
+    "required_fraction": { "type": "number", "minimum": 0, "maximum": 1, "default": 1.0 },
+    "minimum_fraction": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.5 },
+    "latency_ticks": { "type": "integer", "minimum": 0, "default": 0 },
+    "grace_ticks": { "type": "integer", "minimum": 0, "default": 0 },
+    "importance": { "type": "number", "minimum": 0, "default": 1.0 },
+    "alternative_group": { "type": ["string", "null"], "default": null }
+  }
+}

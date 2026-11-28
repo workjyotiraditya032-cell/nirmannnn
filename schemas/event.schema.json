@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aftershock.local/schemas/event.schema.json",
+  "title": "SimulationEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "run_id",
+    "sequence",
+    "tick",
+    "event_type",
+    "cause_code"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "event_id": { "type": "string", "minLength": 1 },
+    "run_id": { "type": "string", "minLength": 1 },
+    "sequence": { "type": "integer", "minimum": 1 },
+    "tick": { "type": "integer", "minimum": 0 },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "hazard_exposure",
+        "direct_damage",
+        "service_reduction",
+        "dependency_threshold_crossed",
+        "backup_activated",
+        "backup_output_changed",
+        "backup_depleted",
+        "asset_degraded",
+        "asset_unavailable",
+        "repair_started",
+        "repair_completed",
+        "access_restored",
+        "intervention_started",
+        "intervention_completed",
+        "asset_recovered",
+        "simulation_completed"
+      ]
+    },
+    "asset_id": { "type": ["string", "null"], "default": null },
+    "dependency_id": { "type": ["string", "null"], "default": null },
+    "previous_state": { "type": ["string", "null"], "default": null },
+    "new_state": { "type": ["string", "null"], "default": null },
+    "cause_code": { "type": "string", "minLength": 1 },
+    "parent_event_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "evidence": {
+      "type": "object",
+      "default": {}
+    }
+  }
+}

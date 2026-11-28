@@ -1,0 +1,57 @@
+[project]
+name = "aftershock"
+version = "0.1.0"
+description = "Synthetic, reproducible, dependency-aware infrastructure stress-testing laboratory"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic==1.14.1",
+    "asyncpg==0.30.0",
+    "fastapi==0.115.8",
+    "geoalchemy2==0.17.1",
+    "httpx==0.28.1",
+    "jsonschema==4.23.0",
+    "networkx==3.4.2",
+    "numpy==2.2.3",
+    "opentelemetry-api==1.30.0",
+    "opentelemetry-sdk==1.30.0",
+    "ortools==9.12.4544",
+    "prometheus-client==0.21.1",
+    "psycopg2-binary==2.9.10",
+    "pydantic==2.10.6",
+    "sqlalchemy[asyncio]==2.0.38",
+    "uvicorn[standard]==0.34.0",
+    "websockets==15.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy==1.15.0",
+    "pytest==8.3.4",
+    "pytest-asyncio==0.25.3",
+    "ruff==0.9.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["packages", "apps/api", "scripts", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+mypy_path = "."
+explicit_package_bases = true

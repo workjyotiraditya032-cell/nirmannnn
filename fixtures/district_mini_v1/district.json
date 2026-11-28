@@ -1,0 +1,76 @@
+{
+  "project_id": "DISTRICT-MINI-V1",
+  "name": "Golden Three-Node Synthetic District",
+  "synthetic_disclaimer": "Synthetic resilience prototype data only. Not operational infrastructure.",
+  "assets": [
+    {
+      "asset_id": "P-01",
+      "asset_type": "power_substation",
+      "name": "Substation West",
+      "position": { "x": 10.0, "y": 10.0, "z": 0.0 },
+      "criticality_weight": 5.0,
+      "critical_service": true,
+      "minimum_operational_service": 0.6,
+      "vulnerability_scale": 1.2,
+      "resistance_threshold": 0.1,
+      "backup": []
+    },
+    {
+      "asset_id": "W-01",
+      "asset_type": "water_pump",
+      "name": "Pump North",
+      "position": { "x": 28.0, "y": 16.0, "z": 0.0 },
+      "criticality_weight": 6.0,
+      "critical_service": true,
+      "minimum_operational_service": 0.6,
+      "vulnerability_scale": 1.0,
+      "resistance_threshold": 0.2,
+      "backup": [
+        {
+          "resource_type": "backup_power",
+          "remaining_inventory": 4.0,
+          "max_output_per_tick": 1.0,
+          "conversion_efficiency": 1.0
+        }
+      ]
+    },
+    {
+      "asset_id": "H-01",
+      "asset_type": "hospital",
+      "name": "Central Hospital",
+      "position": { "x": 45.0, "y": 24.0, "z": 0.0 },
+      "criticality_weight": 10.0,
+      "critical_service": true,
+      "minimum_operational_service": 0.7,
+      "vulnerability_scale": 0.8,
+      "resistance_threshold": 0.2,
+      "backup": []
+    }
+  ],
+  "dependencies": [
+    {
+      "dependency_id": "DEP-P01-W01-POWER",
+      "source_asset_id": "P-01",
+      "target_asset_id": "W-01",
+      "dependency_type": "electricity",
+      "mode": "hard",
+      "required_fraction": 0.8,
+      "minimum_fraction": 0.5,
+      "latency_ticks": 1,
+      "grace_ticks": 0,
+      "importance": 1.0
+    },
+    {
+      "dependency_id": "DEP-W01-H01-WATER",
+      "source_asset_id": "W-01",
+      "target_asset_id": "H-01",
+      "dependency_type": "water",
+      "mode": "hard",
+      "required_fraction": 0.8,
+      "minimum_fraction": 0.5,
+      "latency_ticks": 1,
+      "grace_ticks": 0,
+      "importance": 1.0
+    }
+  ]
+}

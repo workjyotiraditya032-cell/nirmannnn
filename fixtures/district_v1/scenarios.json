@@ -1,0 +1,99 @@
+[
+  {
+    "scenario_id": "FLOOD-BASE-01",
+    "name": "Flood Surge — West Basin",
+    "hazard_type": "synthetic_flood",
+    "flood_sources": [
+      {
+        "center_x": -22.0,
+        "center_y": -8.0,
+        "radius": 24.0,
+        "peak_intensity": 1.35,
+        "start_tick": 1,
+        "peak_tick": 8,
+        "end_tick": 34
+      }
+    ],
+    "seed": 1947,
+    "horizon_ticks": 48,
+    "tick_seconds": 60
+  },
+  {
+    "scenario_id": "QUAKE-BASE-01",
+    "name": "Earthquake — Central Fault + Aftershock",
+    "hazard_type": "synthetic_earthquake",
+    "flood_sources": [
+      {
+        "center_x": -4.0,
+        "center_y": 2.0,
+        "radius": 38.0,
+        "peak_intensity": 1.45,
+        "start_tick": 1,
+        "peak_tick": 3,
+        "end_tick": 24
+      }
+    ],
+    "seed": 2026,
+    "horizon_ticks": 48,
+    "tick_seconds": 60
+  },
+  {
+    "scenario_id": "CYCLONE-BASE-01",
+    "name": "Cyclone Track — Moving Storm Vortex",
+    "hazard_type": "synthetic_cyclone",
+    "flood_sources": [
+      {
+        "center_x": -34.0,
+        "center_y": -20.0,
+        "end_center_x": 32.0,
+        "end_center_y": 20.0,
+        "radius": 24.0,
+        "peak_intensity": 1.4,
+        "start_tick": 1,
+        "peak_tick": 18,
+        "end_tick": 36
+      }
+    ],
+    "seed": 3104,
+    "horizon_ticks": 48,
+    "tick_seconds": 60
+  },
+  {
+    "scenario_id": "WILDFIRE-BASE-01",
+    "name": "Wildfire — Expanding Thermal Front",
+    "hazard_type": "synthetic_wildfire",
+    "flood_sources": [
+      {
+        "center_x": 22.0,
+        "center_y": 14.0,
+        "radius": 34.0,
+        "peak_intensity": 1.4,
+        "start_tick": 1,
+        "peak_tick": 14,
+        "end_tick": 40
+      }
+    ],
+    "seed": 4401,
+    "horizon_ticks": 48,
+    "tick_seconds": 60
+  },
+  {
+    "scenario_id": "CYBER-GRID-01",
+    "name": "Cyber/Grid Fault — Power & Telecom Shock",
+    "hazard_type": "synthetic_cyber_blackout",
+    "flood_sources": [
+      {
+        "center_x": 0.0,
+        "center_y": 0.0,
+        "radius": 45.0,
+        "peak_intensity": 1.35,
+        "start_tick": 1,
+        "peak_tick": 5,
+        "end_tick": 28
+      }
+    ],
+    "seed": 5509,
+    "horizon_ticks": 48,
+    "tick_seconds": 60
+  }
+]

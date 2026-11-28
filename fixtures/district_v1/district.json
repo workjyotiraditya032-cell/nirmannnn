@@ -1,0 +1,299 @@
+{
+  "project_id": "DISTRICT-V1",
+  "name": "Riverbend Synthetic Urban District",
+  "synthetic_disclaimer": "Synthetic resilience prototype data only. Not operational infrastructure.",
+  "assets": [
+    {
+      "asset_id": "P-01",
+      "asset_type": "power_substation",
+      "name": "Substation West",
+      "position": { "x": -22.0, "y": -8.0, "z": 0.0 },
+      "criticality_weight": 8.0,
+      "critical_service": true,
+      "minimum_operational_service": 0.6,
+      "vulnerability_scale": 1.15,
+      "resistance_threshold": 0.1,
+      "backup": []
+    },
+    {
+      "asset_id": "P-02",
+      "asset_type": "power_substation",
+      "name": "Substation East",
+      "position": { "x": 24.0, "y": -6.0, "z": 0.0 },
+      "criticality_weight": 7.5,
+      "critical_service": true,
+      "minimum_operational_service": 0.6,
+      "vulnerability_scale": 0.9,
+      "resistance_threshold": 0.25,
+      "backup": []
+    },
+    {
+      "asset_id": "P-03",
+      "asset_type": "power_substation",
+      "name": "Distribution Node",
+      "position": { "x": 4.0, "y": 14.0, "z": 0.0 },
+      "criticality_weight": 5.5,
+      "critical_service": false,
+      "minimum_operational_service": 0.6,
+      "vulnerability_scale": 0.9,
+      "resistance_threshold": 0.2,
+      "backup": []
+    },
+    {
+      "asset_id": "W-01",
+      "asset_type": "water_pump",
+      "name": "Pump North",
+      "position": { "x": 28.0, "y": 16.0, "z": 0.0 },
+      "criticality_weight": 6.0,
+      "critical_service": true,
+      "minimum_operational_service": 0.6,
+      "vulnerability_scale": 0.85,
+      "resistance_threshold": 0.25,
+      "backup": [
+        {
+          "resource_type": "backup_power",
+          "remaining_inventory": 12.0,
+          "max_output_per_tick": 1.0,
+          "conversion_efficiency": 1.0
+        }
+      ]
+    },
+    {
+      "asset_id": "W-02",
+      "asset_type": "water_pump",
+      "name": "Pump South",
+      "position": { "x": 18.0, "y": -20.0, "z": 0.0 },
+      "criticality_weight": 5.0,
+      "critical_service": false,
+      "minimum_operational_service": 0.6,
+      "vulnerability_scale": 0.85,
+      "resistance_threshold": 0.25,
+      "backup": [
+        {
+          "resource_type": "backup_power",
+          "remaining_inventory": 8.0,
+          "max_output_per_tick": 1.0,
+          "conversion_efficiency": 1.0
+        }
+      ]
+    },
+    {
+      "asset_id": "W-03",
+      "asset_type": "water_pump",
+      "name": "Treatment Facility",
+      "position": { "x": -10.0, "y": 24.0, "z": 0.0 },
+      "criticality_weight": 6.5,
+      "critical_service": true,
+      "minimum_operational_service": 0.6,
+      "vulnerability_scale": 0.8,
+      "resistance_threshold": 0.3,
+      "backup": [
+        {
+          "resource_type": "backup_power",
+          "remaining_inventory": 10.0,
+          "max_output_per_tick": 1.0,
+          "conversion_efficiency": 1.0
+        }
+      ]
+    },
+    {
+      "asset_id": "H-01",
+      "asset_type": "hospital",
+      "name": "Central Hospital",
+      "position": { "x": 6.0, "y": 2.0, "z": 0.0 },
+      "criticality_weight": 10.0,
+      "critical_service": true,
+      "minimum_operational_service": 0.7,
+      "vulnerability_scale": 0.6,
+      "resistance_threshold": 0.35,
+      "backup": [
+        {
+          "resource_type": "backup_power",
+          "remaining_inventory": 6.0,
+          "max_output_per_tick": 0.5,
+          "conversion_efficiency": 1.0
+        }
+      ]
+    },
+    {
+      "asset_id": "H-02",
+      "asset_type": "hospital",
+      "name": "District Clinic",
+      "position": { "x": 22.0, "y": 4.0, "z": 0.0 },
+      "criticality_weight": 7.0,
+      "critical_service": true,
+      "minimum_operational_service": 0.6,
+      "vulnerability_scale": 0.7,
+      "resistance_threshold": 0.3,
+      "backup": []
+    },
+    {
+      "asset_id": "T-01",
+      "asset_type": "telecom_tower",
+      "name": "Tower North",
+      "position": { "x": -4.0, "y": 18.0, "z": 0.0 },
+      "criticality_weight": 4.5,
+      "critical_service": false,
+      "minimum_operational_service": 0.55,
+      "vulnerability_scale": 0.75,
+      "resistance_threshold": 0.25,
+      "backup": [
+        {
+          "resource_type": "battery_bank",
+          "remaining_inventory": 10.0,
+          "max_output_per_tick": 1.0,
+          "conversion_efficiency": 1.0
+        }
+      ]
+    },
+    {
+      "asset_id": "T-02",
+      "asset_type": "telecom_tower",
+      "name": "Tower South",
+      "position": { "x": 14.0, "y": -14.0, "z": 0.0 },
+      "criticality_weight": 4.0,
+      "critical_service": false,
+      "minimum_operational_service": 0.55,
+      "vulnerability_scale": 0.75,
+      "resistance_threshold": 0.25,
+      "backup": []
+    },
+    {
+      "asset_id": "R-01",
+      "asset_type": "road_segment",
+      "name": "Bridge Access",
+      "position": { "x": -28.0, "y": 4.0, "z": 0.0 },
+      "criticality_weight": 4.0,
+      "critical_service": false,
+      "minimum_operational_service": 0.5,
+      "vulnerability_scale": 1.1,
+      "resistance_threshold": 0.15,
+      "backup": []
+    },
+    {
+      "asset_id": "R-02",
+      "asset_type": "road_segment",
+      "name": "Central Avenue",
+      "position": { "x": 0.0, "y": -4.0, "z": 0.0 },
+      "criticality_weight": 4.5,
+      "critical_service": false,
+      "minimum_operational_service": 0.5,
+      "vulnerability_scale": 0.8,
+      "resistance_threshold": 0.25,
+      "backup": []
+    },
+    {
+      "asset_id": "R-03",
+      "asset_type": "road_segment",
+      "name": "Hospital Connector",
+      "position": { "x": -4.0, "y": 4.0, "z": 0.0 },
+      "criticality_weight": 5.0,
+      "critical_service": true,
+      "minimum_operational_service": 0.6,
+      "vulnerability_scale": 0.85,
+      "resistance_threshold": 0.25,
+      "backup": []
+    },
+    {
+      "asset_id": "R-04",
+      "asset_type": "road_segment",
+      "name": "Utility Access",
+      "position": { "x": -18.0, "y": -12.0, "z": 0.0 },
+      "criticality_weight": 3.5,
+      "critical_service": false,
+      "minimum_operational_service": 0.5,
+      "vulnerability_scale": 1.0,
+      "resistance_threshold": 0.15,
+      "backup": []
+    },
+    {
+      "asset_id": "EC-01",
+      "asset_type": "coordination_node",
+      "name": "Emergency Coordination Center",
+      "position": { "x": 2.0, "y": -12.0, "z": 0.0 },
+      "criticality_weight": 8.0,
+      "critical_service": true,
+      "minimum_operational_service": 0.65,
+      "vulnerability_scale": 0.6,
+      "resistance_threshold": 0.35,
+      "backup": [
+        {
+          "resource_type": "backup_power",
+          "remaining_inventory": 15.0,
+          "max_output_per_tick": 1.0,
+          "conversion_efficiency": 1.0
+        }
+      ]
+    },
+    { "asset_id": "D-01", "asset_type": "demand_node", "name": "Residential Block 01", "position": { "x": -30.0, "y": -18.0, "z": 0.0 }, "criticality_weight": 1.5, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-02", "asset_type": "demand_node", "name": "Residential Block 02", "position": { "x": -24.0, "y": -20.0, "z": 0.0 }, "criticality_weight": 1.5, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-03", "asset_type": "demand_node", "name": "Residential Block 03", "position": { "x": -14.0, "y": -22.0, "z": 0.0 }, "criticality_weight": 1.5, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-04", "asset_type": "demand_node", "name": "Residential Block 04", "position": { "x": -6.0, "y": -22.0, "z": 0.0 }, "criticality_weight": 1.5, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-05", "asset_type": "demand_node", "name": "Residential Block 05", "position": { "x": 8.0, "y": -24.0, "z": 0.0 }, "criticality_weight": 1.5, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-06", "asset_type": "demand_node", "name": "Residential Block 06", "position": { "x": 26.0, "y": -22.0, "z": 0.0 }, "criticality_weight": 1.5, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-07", "asset_type": "demand_node", "name": "Residential Block 07", "position": { "x": 32.0, "y": -10.0, "z": 0.0 }, "criticality_weight": 1.5, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-08", "asset_type": "demand_node", "name": "Residential Block 08", "position": { "x": 34.0, "y": 2.0, "z": 0.0 }, "criticality_weight": 1.5, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-09", "asset_type": "demand_node", "name": "Residential Block 09", "position": { "x": 34.0, "y": 14.0, "z": 0.0 }, "criticality_weight": 1.5, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-10", "asset_type": "demand_node", "name": "Residential Block 10", "position": { "x": 24.0, "y": 24.0, "z": 0.0 }, "criticality_weight": 1.5, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-11", "asset_type": "demand_node", "name": "Residential Block 11", "position": { "x": 12.0, "y": 26.0, "z": 0.0 }, "criticality_weight": 1.5, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-12", "asset_type": "demand_node", "name": "Residential Block 12", "position": { "x": 0.0, "y": 26.0, "z": 0.0 }, "criticality_weight": 1.5, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-13", "asset_type": "demand_node", "name": "Residential Block 13", "position": { "x": -18.0, "y": 24.0, "z": 0.0 }, "criticality_weight": 1.5, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-14", "asset_type": "demand_node", "name": "Residential Block 14", "position": { "x": -28.0, "y": 18.0, "z": 0.0 }, "criticality_weight": 1.5, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-15", "asset_type": "demand_node", "name": "Residential Block 15", "position": { "x": -34.0, "y": 8.0, "z": 0.0 }, "criticality_weight": 1.5, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-16", "asset_type": "demand_node", "name": "Service Zone 16", "position": { "x": -14.0, "y": 10.0, "z": 0.0 }, "criticality_weight": 2.0, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-17", "asset_type": "demand_node", "name": "Service Zone 17", "position": { "x": -12.0, "y": -2.0, "z": 0.0 }, "criticality_weight": 2.0, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-18", "asset_type": "demand_node", "name": "Service Zone 18", "position": { "x": 12.0, "y": 10.0, "z": 0.0 }, "criticality_weight": 2.0, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-19", "asset_type": "demand_node", "name": "Service Zone 19", "position": { "x": 14.0, "y": -4.0, "z": 0.0 }, "criticality_weight": 2.0, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] },
+    { "asset_id": "D-20", "asset_type": "demand_node", "name": "Service Zone 20", "position": { "x": -2.0, "y": -14.0, "z": 0.0 }, "criticality_weight": 2.0, "critical_service": false, "minimum_operational_service": 0.6, "vulnerability_scale": 0.7, "resistance_threshold": 0.25, "backup": [] }
+  ],
+  "dependencies": [
+    { "dependency_id": "DEP-P01-W01-POWER", "source_asset_id": "P-01", "target_asset_id": "W-01", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.8, "minimum_fraction": 0.5, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-P02-W02-POWER", "source_asset_id": "P-02", "target_asset_id": "W-02", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.8, "minimum_fraction": 0.5, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-P03-W03-POWER", "source_asset_id": "P-03", "target_asset_id": "W-03", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.8, "minimum_fraction": 0.5, "latency_ticks": 1, "grace_ticks": 1, "importance": 1.0 },
+    { "dependency_id": "DEP-P01-P03-POWER", "source_asset_id": "P-01", "target_asset_id": "P-03", "dependency_type": "electricity", "mode": "alternative", "required_fraction": 0.8, "minimum_fraction": 0.4, "latency_ticks": 0, "grace_ticks": 0, "importance": 1.0, "alternative_group": "P03-FEED" },
+    { "dependency_id": "DEP-P02-P03-POWER", "source_asset_id": "P-02", "target_asset_id": "P-03", "dependency_type": "electricity", "mode": "alternative", "required_fraction": 0.8, "minimum_fraction": 0.4, "latency_ticks": 0, "grace_ticks": 0, "importance": 1.0, "alternative_group": "P03-FEED" },
+
+    { "dependency_id": "DEP-P01-H01-POWER", "source_asset_id": "P-01", "target_asset_id": "H-01", "dependency_type": "electricity", "mode": "alternative", "required_fraction": 0.85, "minimum_fraction": 0.5, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0, "alternative_group": "H01-POWER" },
+    { "dependency_id": "DEP-P03-H01-POWER", "source_asset_id": "P-03", "target_asset_id": "H-01", "dependency_type": "electricity", "mode": "alternative", "required_fraction": 0.85, "minimum_fraction": 0.5, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0, "alternative_group": "H01-POWER" },
+    { "dependency_id": "DEP-P03-H02-POWER", "source_asset_id": "P-03", "target_asset_id": "H-02", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.75, "minimum_fraction": 0.5, "latency_ticks": 1, "grace_ticks": 1, "importance": 1.0 },
+
+    { "dependency_id": "DEP-W01-H01-WATER", "source_asset_id": "W-01", "target_asset_id": "H-01", "dependency_type": "water", "mode": "hard", "required_fraction": 0.8, "minimum_fraction": 0.5, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-W02-H02-WATER", "source_asset_id": "W-02", "target_asset_id": "H-02", "dependency_type": "water", "mode": "hard", "required_fraction": 0.75, "minimum_fraction": 0.5, "latency_ticks": 1, "grace_ticks": 1, "importance": 1.0 },
+    { "dependency_id": "DEP-W03-W01-WATER", "source_asset_id": "W-03", "target_asset_id": "W-01", "dependency_type": "water", "mode": "soft", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 2, "importance": 0.5 },
+
+    { "dependency_id": "DEP-R03-H01-ACCESS", "source_asset_id": "R-03", "target_asset_id": "H-01", "dependency_type": "access", "mode": "soft", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 0, "grace_ticks": 1, "importance": 0.6 },
+    { "dependency_id": "DEP-R04-P01-ACCESS", "source_asset_id": "R-04", "target_asset_id": "P-01", "dependency_type": "access", "mode": "soft", "required_fraction": 0.6, "minimum_fraction": 0.3, "latency_ticks": 0, "grace_ticks": 1, "importance": 0.4 },
+    { "dependency_id": "DEP-R01-R03-ACCESS", "source_asset_id": "R-01", "target_asset_id": "R-03", "dependency_type": "access", "mode": "soft", "required_fraction": 0.6, "minimum_fraction": 0.3, "latency_ticks": 0, "grace_ticks": 0, "importance": 0.5 },
+
+    { "dependency_id": "DEP-P02-T01-POWER", "source_asset_id": "P-02", "target_asset_id": "T-01", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-P02-T02-POWER", "source_asset_id": "P-02", "target_asset_id": "T-02", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-T01-H01-COMM", "source_asset_id": "T-01", "target_asset_id": "H-01", "dependency_type": "communication", "mode": "soft", "required_fraction": 0.7, "minimum_fraction": 0.3, "latency_ticks": 0, "grace_ticks": 2, "importance": 0.5 },
+    { "dependency_id": "DEP-T01-EC01-COMM", "source_asset_id": "T-01", "target_asset_id": "EC-01", "dependency_type": "communication", "mode": "hard", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 0, "grace_ticks": 1, "importance": 1.0 },
+    { "dependency_id": "DEP-R02-EC01-ACCESS", "source_asset_id": "R-02", "target_asset_id": "EC-01", "dependency_type": "access", "mode": "soft", "required_fraction": 0.7, "minimum_fraction": 0.3, "latency_ticks": 0, "grace_ticks": 1, "importance": 0.5 },
+    { "dependency_id": "DEP-P01-EC01-POWER", "source_asset_id": "P-01", "target_asset_id": "EC-01", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.75, "minimum_fraction": 0.5, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-EC01-P01-COMM", "source_asset_id": "EC-01", "target_asset_id": "P-01", "dependency_type": "communication", "mode": "soft", "required_fraction": 0.6, "minimum_fraction": 0.3, "latency_ticks": 1, "grace_ticks": 2, "importance": 0.3 },
+
+    { "dependency_id": "DEP-P01-D01-POWER", "source_asset_id": "P-01", "target_asset_id": "D-01", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-P01-D02-POWER", "source_asset_id": "P-01", "target_asset_id": "D-02", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-P01-D03-POWER", "source_asset_id": "P-01", "target_asset_id": "D-03", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-P01-D04-POWER", "source_asset_id": "P-01", "target_asset_id": "D-04", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-P02-D05-POWER", "source_asset_id": "P-02", "target_asset_id": "D-05", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-P02-D06-POWER", "source_asset_id": "P-02", "target_asset_id": "D-06", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-P02-D07-POWER", "source_asset_id": "P-02", "target_asset_id": "D-07", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-P02-D08-POWER", "source_asset_id": "P-02", "target_asset_id": "D-08", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-P03-D09-POWER", "source_asset_id": "P-03", "target_asset_id": "D-09", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-P03-D10-POWER", "source_asset_id": "P-03", "target_asset_id": "D-10", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-P03-D11-POWER", "source_asset_id": "P-03", "target_asset_id": "D-11", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-P03-D12-POWER", "source_asset_id": "P-03", "target_asset_id": "D-12", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-W03-D13-WATER", "source_asset_id": "W-03", "target_asset_id": "D-13", "dependency_type": "water", "mode": "soft", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 1, "importance": 0.7 },
+    { "dependency_id": "DEP-W03-D14-WATER", "source_asset_id": "W-03", "target_asset_id": "D-14", "dependency_type": "water", "mode": "soft", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 1, "importance": 0.7 },
+    { "dependency_id": "DEP-R01-D15-ACCESS", "source_asset_id": "R-01", "target_asset_id": "D-15", "dependency_type": "access", "mode": "soft", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 0, "grace_ticks": 1, "importance": 0.6 },
+    { "dependency_id": "DEP-W01-D16-WATER", "source_asset_id": "W-01", "target_asset_id": "D-16", "dependency_type": "water", "mode": "hard", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-P01-D17-POWER", "source_asset_id": "P-01", "target_asset_id": "D-17", "dependency_type": "electricity", "mode": "hard", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 1.0 },
+    { "dependency_id": "DEP-W01-D18-WATER", "source_asset_id": "W-01", "target_asset_id": "D-18", "dependency_type": "water", "mode": "soft", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 0.8 },
+    { "dependency_id": "DEP-W02-D19-WATER", "source_asset_id": "W-02", "target_asset_id": "D-19", "dependency_type": "water", "mode": "soft", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 0.8 },
+    { "dependency_id": "DEP-T02-D20-COMM", "source_asset_id": "T-02", "target_asset_id": "D-20", "dependency_type": "communication", "mode": "soft", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 0.6 },
+    { "dependency_id": "DEP-W01-D17-WATER", "source_asset_id": "W-01", "target_asset_id": "D-17", "dependency_type": "water", "mode": "soft", "required_fraction": 0.7, "minimum_fraction": 0.4, "latency_ticks": 1, "grace_ticks": 0, "importance": 0.6 },
+    { "dependency_id": "DEP-P01-D17-COMM-ALT", "source_asset_id": "T-01", "target_asset_id": "D-17", "dependency_type": "communication", "mode": "soft", "required_fraction": 0.6, "minimum_fraction": 0.3, "latency_ticks": 1, "grace_ticks": 1, "importance": 0.4 }
+  ]
+}

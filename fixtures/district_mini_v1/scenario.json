@@ -1,0 +1,19 @@
+{
+  "scenario_id": "MINI-FLOOD-01",
+  "name": "Three-Node Golden Flood Cascade",
+  "hazard_type": "synthetic_flood",
+  "flood_sources": [
+    {
+      "center_x": 10.0,
+      "center_y": 10.0,
+      "radius": 12.0,
+      "peak_intensity": 1.4,
+      "start_tick": 0,
+      "peak_tick": 1,
+      "end_tick": 8
+    }
+  ],
+  "seed": 1,
+  "horizon_ticks": 20,
+  "tick_seconds": 60
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "intervention_id": "INT-PROTECT-P01",
+    "type": "protect_asset",
+    "target_asset_id": "P-01",
+    "start_tick": 0,
+    "duration_ticks": 30,
+    "resource_cost": 4,
+    "effect": {
+      "resistance_boost": 1.1,
+      "damage_reduction": 0.8
+    }
+  },
+  {
+    "intervention_id": "INT-BACKUP-W01",
+    "type": "deploy_backup",
+    "target_asset_id": "W-01",
+    "start_tick": 2,
+    "duration_ticks": 40,
+    "resource_cost": 3,
+    "effect": {
+      "additional_inventory": 24.0,
+      "max_output_boost": 0.25
+    }
+  }
+]

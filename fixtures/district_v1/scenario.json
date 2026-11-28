@@ -1,0 +1,19 @@
+{
+  "scenario_id": "FLOOD-BASE-01",
+  "name": "West Substation Synthetic Flood Stress Test",
+  "hazard_type": "synthetic_flood",
+  "flood_sources": [
+    {
+      "center_x": -22.0,
+      "center_y": -8.0,
+      "radius": 22.0,
+      "peak_intensity": 1.35,
+      "start_tick": 1,
+      "peak_tick": 6,
+      "end_tick": 30
+    }
+  ],
+  "seed": 1947,
+  "horizon_ticks": 48,
+  "tick_seconds": 60
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aftershock.local/schemas/scenario.schema.json",
+  "title": "Scenario",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["scenario_id", "name", "flood_sources", "seed", "horizon_ticks"],
+  "properties": {
+    "scenario_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "hazard_type": { "type": "string", "default": "synthetic_flood" },
+    "flood_sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "center_x",
+          "center_y",
+          "radius",
+          "peak_intensity",
+          "start_tick",
+          "peak_tick",
+          "end_tick"
+        ],
+        "properties": {
+          "center_x": { "type": "number", "minimum": -1000, "maximum": 1000 },
+          "center_y": { "type": "number", "minimum": -1000, "maximum": 1000 },
+          "end_center_x": { "type": ["number", "null"], "minimum": -1000, "maximum": 1000 },
+          "end_center_y": { "type": ["number", "null"], "minimum": -1000, "maximum": 1000 },
+          "radius": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000 },
+          "peak_intensity": { "type": "number", "minimum": 0, "maximum": 10 },
+          "start_tick": { "type": "integer", "minimum": 0 },
+          "peak_tick": { "type": "integer", "minimum": 0 },
+          "end_tick": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "seed": { "type": "integer" },
+    "horizon_ticks": { "type": "integer", "minimum": 1, "maximum": 2000 },
+    "tick_seconds": { "type": "integer", "minimum": 1, "default": 60 }
+  }
+}
